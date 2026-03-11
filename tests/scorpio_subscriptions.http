@@ -1,0 +1,63 @@
+### ---------- Check connection to Scorpio context-broker ----------
+GET http://localhost:9090/version
+
+
+
+### Create Subscription to receive notifications
+POST http://localhost:9090/ngsi-ld/v1/subscriptions/
+Content-Type: application/ld+json
+
+    {
+      "id": "urn:ngsi-ld:Subscription:WeatherObserved:WeatherStation",
+      "type": "Subscription",
+      "description": "Notify QuantumLeap of count changes of any Sensor",
+      "entities": [
+        {
+            "type": "WeatherObserved",
+            "id": "urn:ngsi-ld:WeatherObserved:WeatherStation"
+        }
+      ],
+      "watchedAttributes": ["temperature", "relativeHumidity"],  
+      "notification": {
+        "attributes": ["temperature", "relativeHumidity"],
+        "format": "normalized",
+        "endpoint": {
+          "uri": "http://quantumleap:8668/v2/notify",
+          "accept": "application/ld+json"
+        }
+      },
+      "throttling": 1,
+      "@context": [
+        "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld",
+        "https://smartdatamodels.org/context.jsonld"
+      ]
+    }
+
+
+### Get all Subscriptions
+GET http://localhost:9090/ngsi-ld/v1/subscriptions
+
+
+
+### QuantumLeap find all existing entities
+GET http://localhost:8668/v2/entities
+Accept: application/json
+
+
+### 
+GET http://localhost:8668/v2/entities
+Accept: application/json
+Fiware-Service: myservice
+Fiware-ServicePath: /
+
+
+### QuantumLeap return an entity values
+GET http://localhost:8668/v2/entities/urn:ngsi-ld:WeatherObserved:WeatherStation
+
+###
+GET http://localhost:8668/v2/entities/urn:ngsi-ld:WeatherObserved:WeatherStation
+
+
+### QuantumLeap return First N sampled values
+GET http://localhost:8668/v2/entities/urn:ngsi-ld:WeatherObserved:WeatherStation/attrs/temperature?limit=3
+Accept: application/json

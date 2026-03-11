@@ -1,0 +1,316 @@
+### ---------- Check connection to Scorpio context-broker ----------
+GET http://localhost:9090/q/health
+
+
+### ---------- All Entities ----------
+### Get all Entities
+GET http://localhost:9090/ngsi-ld/v1/entities?local=true
+Accept: application/ld+json
+
+
+### Delete all Entities
+DELETE http://localhost:9090/ngsi-ld/v1/entities?local=true
+
+
+### ---------- Single Entities ----------
+### Get the PointOfInterest entity by id
+GET http://localhost:9090/ngsi-ld/v1/entities/urn:ngsi-ld:PointOfInterest:WeatherStation
+Accept: application/ld+json
+
+
+### Get the WeatherStation entity by id
+GET http://localhost:9090/ngsi-ld/v1/entities/urn:ngsi-ld:WeatherObserved:WeatherStation
+Accept: application/ld+json
+
+
+### Create a WeatherObserved entity
+POST http://localhost:9090/ngsi-ld/v1/entities
+Content-Type: application/ld+json
+
+{
+  "id": "urn:ngsi-ld:WeatherObserved:WeatherStation",
+  "type": "WeatherObserved",
+  "dateObserved": "2025-10-29T09:00:00Z",
+  "airDensity": {
+    "type": "Property",
+    "value": 1.199,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "temperature": {
+    "type": "Property",
+    "value": 15.64,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "atmosphericPressure": {
+    "type": "Property",
+    "value": 998.2,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "solarRadiation": {
+    "type": "Property",
+    "value": 282.0933,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "humidity": {
+    "type": "Property",
+    "value": 7.2,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "mixingFraction": {
+    "type": "Property",
+    "value": 6.0,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "precipitation": {
+    "type": "Property",
+    "value": 0.0,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "precipitationDiff": {
+    "type": "Property",
+    "value": 0.0,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "precipitationProbability": {
+    "type": "Property",
+    "value": 0.2,
+    "observedAt": "2025-08-31T10:20:06Z"
+  },
+  "relativeHumidity": {
+    "type": "Property",
+    "value": 55.25333,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "specificEnthalpy": {
+    "type": "Property",
+    "value": 31.3,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "soilTemperature": {
+    "type": "Property",
+    "value": 10.8,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "windDirection": {
+    "type": "Property",
+    "value": 31.7,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "windSpeed": {
+    "type": "Property",
+    "value": 0.5066667,
+    "observedAt": "2025-10-29T09:00:00Z"
+  },
+  "@context": [
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld",
+    "https://smartdatamodels.org/context.jsonld"
+  ],
+  "refPointOfInterest": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:PointOfInterest:WeatherStation"
+  }
+}
+
+### Create a Battery entity
+POST http://localhost:9090/ngsi-ld/v1/entities
+Content-Type: application/ld+json
+
+  {
+    "id": "urn:ngsi-ld:BatteryStatus:WeatherStation",
+    "type": "BatteryStatus",
+    "@context": [
+      "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld",
+      "https://smartdatamodels.org/context.jsonld"
+    ],
+    "dcPowerOutput": {
+      "type": "Property",
+      "value": 6.8,
+      "observedAt": "2025-07-02T10:00:00Z"
+    }
+  }
+
+
+### Create a DeviceMeasurement entity
+POST http://localhost:9090/ngsi-ld/v1/entities
+Content-Type: application/ld+json
+
+{
+    "id": "urn:ngsi-ld:DeviceMeasurement:WeatherStation",
+    "type": "DeviceMeasurement",
+    "@context": [
+      "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld",
+      "https://smartdatamodels.org/context.jsonld"
+    ],
+    "chargingCurrent": {
+      "type": "Property",
+      "value": 0.0,
+      "observedAt": "2025-07-02T10:00:00Z"
+    },
+    "compassHeading": {
+      "type": "Property",
+      "value": 0.0,
+      "observedAt": "2025-07-02T10:00:00Z"
+    },
+    "dataDelay": {
+      "type": "Property",
+      "value": 13555.0,
+      "observedAt": "2025-07-02T13:45:55Z"
+    },
+    "gsmCellCountry": {
+      "type": "Property",
+      "value": 232.0,
+      "observedAt": "2025-07-02T10:01:09Z"
+    },
+    "gsmCellLocation": {
+      "type": "Property",
+      "value": 50072.0,
+      "observedAt": "2025-07-02T10:01:09Z"
+    },
+    "gsmCellNetwork": {
+      "type": "Property",
+      "value": 1.0,
+      "observedAt": "2025-07-02T10:01:09Z"
+    },
+    "gsmCellTowerId": {
+      "type": "Property",
+      "value": 79054.0,
+      "observedAt": "2025-07-02T10:01:09Z"
+    },
+    "rssi": {
+      "type": "Property",
+      "value": 226.0,
+      "observedAt": "2025-07-02T10:01:09Z"
+    },
+    "modemTimeOff": {
+      "type": "Property",
+      "value": 122685.0,
+      "observedAt": "2025-07-02T10:01:09Z"
+    },
+    "modemTimeOn": {
+      "type": "Property",
+      "value": 104807.0,
+      "observedAt": "2025-07-02T10:01:09Z"
+    },
+    "pollTime": {
+      "type": "Property",
+      "value": 51.0,
+      "observedAt": "2025-07-02T10:00:55Z"
+    },
+    "pollTraffic": {
+      "type": "Property",
+      "value": 22.51367,
+      "observedAt": "2025-07-02T10:00:55Z"
+    },
+    "radioErrorRateLongTerm": {
+      "type": "Property",
+      "value": 2.361357,
+      "observedAt": "2025-07-02T10:01:09Z"
+    },
+    "radioErrorRateShortTerm": {
+      "type": "Property",
+      "value": 1.448655,
+      "observedAt": "2025-07-02T10:01:09Z"
+    },
+    "internalTemperature": {
+      "type": "Property",
+      "value": 25.5,
+      "observedAt": "2025-07-02T10:00:00Z"
+    }
+  }
+
+
+### Delete an entity
+DELETE http://localhost:9090/ngsi-ld/v1/entities/urn:ngsi-ld:WeatherObserved:WeatherStation
+
+
+
+### Update (or create) attributes by key
+POST http://localhost:9090/ngsi-ld/v1/entities/urn:ngsi-ld:WeatherObserved:WeatherStation/attrs
+Content-Type: application/ld+json
+
+  {
+    "@context": [
+      "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld",
+      "https://smartdatamodels.org/context.jsonld"
+    ],
+    "airDensity": {
+      "type": "Property",
+      "value": 1.168,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "temperature": {
+      "type": "Property",
+      "value": 23.98667,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "atmosphericPressure": {
+      "type": "Property",
+      "value": 1002.0,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "dewPoint": {
+      "type": "Property",
+      "value": 11.5,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "solarRadiation": {
+      "type": "Property",
+      "value": 50.92666,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "absoluteHumidity": {
+      "type": "Property",
+      "value": 9.9,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "mixingRatio": {
+      "type": "Property",
+      "value": 8.5,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "precipitation": {
+      "type": "Property",
+      "value": 0.0,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "precipitationDiff": {
+      "type": "Property",
+      "value": 0.0,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "precipitationEvent": {
+      "type": "Property",
+      "value": 0.4,
+      "observedAt": "2025-07-03T09:00:53Z"
+    },
+    "relativeHumidity": {
+      "type": "Property",
+      "value": 45.31334,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "specificEnthalpy": {
+      "type": "Property",
+      "value": 45.9,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "wetBulbTemperature": {
+      "type": "Property",
+      "value": 16.4,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "windDirection": {
+      "type": "Property",
+      "value": 348.4,
+      "observedAt": "2025-07-03T10:00:00Z"
+    },
+    "windSpeed": {
+      "type": "Property",
+      "value": 0.9933333,
+      "observedAt": "2025-07-03T10:00:00Z"
+    }
+  }
+
+
+### Check to see the new attributes
+GET http://localhost:9090/ngsi-ld/v1/entities/urn:ngsi-ld:WeatherObserved:WeatherStation
+Accept: application/ld+json

@@ -1,0 +1,13 @@
+{
+    "@context": {
+        "address": "https://smartdatamodels.org/address",
+        "id": "@id",
+        "name": "https://smartdatamodels.org/name",
+        "type": "@type",
+        "value": "https://uri.etsi.org/ngsi-ld/hasValue",
+        "dateObserved": "https://smartdatamodels.org/dateObserved",
+        "atmosphericPressure": "https://smartdatamodels.org/atmosphericPressure",
+        "co2": "https://smartdatamodels.org/co2",
+        "relativeHumidity": "https://smartdatamodels.org/relativeHumidity",
+        "temperature": "https://smartdatamodels.org/temperature"}
+}     

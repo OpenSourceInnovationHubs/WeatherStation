@@ -1,0 +1,226 @@
+[
+    {
+        "id": "22",
+        "name": "Air Density",
+        "subclass": "DEFAULT",
+        "timestamp": "20250702T10:00:00",
+        "value": 1.168
+    },
+    {
+        "id": "7",
+        "name": "Air Temperature",
+        "subclass": "TEMP",
+        "timestamp": "20250702T10:00:00",
+        "value": 23.98667
+    },
+    {
+        "id": "12",
+        "name": "Barometric Pressure (abs. act.) (1)",
+        "subclass": "BAROMETRIC_PRESSURE",
+        "timestamp": "20250702T10:00:00",
+        "value": 1002.0
+    },
+    {
+        "id": "8",
+        "name": "Barometric Pressure (abs.)",
+        "subclass": "BAROMETRIC_PRESSURE",
+        "timestamp": "20250702T10:00:00",
+        "value": 1002.0
+    },
+    {
+        "id": "33",
+        "name": "Battery Voltage",
+        "subclass": "BATT",
+        "timestamp": "20250702T10:00:00",
+        "value": 6.8
+    },
+    {
+        "id": "19",
+        "name": "Charging Regulator",
+        "subclass": "SOLARCELL",
+        "timestamp": "20250702T10:00:00",
+        "value": 0.0
+    },
+    {
+        "id": "27",
+        "name": "Compass (act.)",
+        "subclass": "MAGNETDIR",
+        "timestamp": "20250702T10:00:00",
+        "value": 0.0
+    },
+    {
+        "id": "18",
+        "name": "Data Delay",
+        "subclass": "DATADELAY",
+        "timestamp": "20250702T13:45:55",
+        "value": 13555.0
+    },
+    {
+        "id": "11",
+        "name": "Dew Point (act.)",
+        "subclass": "DEFAULT",
+        "timestamp": "20250702T10:00:00",
+        "value": 11.5
+    },
+    {
+        "id": "17",
+        "name": "Global Radiation",
+        "subclass": "GR",
+        "timestamp": "20250702T10:00:00",
+        "value": 50.92666
+    },
+    {
+        "id": "20",
+        "name": "GSM Cell (Country)",
+        "subclass": "DEFAULT",
+        "timestamp": "20250702T10:01:09",
+        "value": 232.0
+    },
+    {
+        "id": "10",
+        "name": "GSM Cell (Location)",
+        "subclass": "DEFAULT",
+        "timestamp": "20250702T10:01:09",
+        "value": 50072.0
+    },
+    {
+        "id": "25",
+        "name": "GSM Cell (Network)",
+        "subclass": "DEFAULT",
+        "timestamp": "20250702T10:01:09",
+        "value": 1.0
+    },
+    {
+        "id": "31",
+        "name": "GSM Cell (Tower ID)",
+        "subclass": "DEFAULT",
+        "timestamp": "20250702T10:01:09",
+        "value": 79054.0
+    },
+    {
+        "id": "5",
+        "name": "GSM Signal Strength",
+        "subclass": "GSMSQ",
+        "timestamp": "20250702T10:01:09",
+        "value": 226.0
+    },
+    {
+        "id": "15",
+        "name": "Humidity (abs.)",
+        "subclass": "DEFAULT",
+        "timestamp": "20250702T10:00:00",
+        "value": 9.9
+    },
+    {
+        "id": "23",
+        "name": "Mixing Ratio (act.)",
+        "subclass": "DEFAULT",
+        "timestamp": "20250702T10:00:00",
+        "value": 8.5
+    },
+    {
+        "id": "30",
+        "name": "Modem Time (Off)",
+        "subclass": "MODEMTIME",
+        "timestamp": "20250702T10:01:09",
+        "value": 122685.0
+    },
+    {
+        "id": "32",
+        "name": "Modem Time (On)",
+        "subclass": "MODEMTIME",
+        "timestamp": "20250702T10:01:09",
+        "value": 104807.0
+    },
+    {
+        "id": "21",
+        "name": "Poll Time",
+        "subclass": "POLLTIME",
+        "timestamp": "20250702T10:00:55",
+        "value": 51.0
+    },
+    {
+        "id": "29",
+        "name": "Poll Traffic",
+        "subclass": "POLLTRAFFIC",
+        "timestamp": "20250702T10:00:55",
+        "value": 22.51367
+    },
+    {
+        "id": "34",
+        "name": "Precipitation",
+        "subclass": "RAIN",
+        "timestamp": "20250702T10:00:00",
+        "value": 0.0
+    },
+    {
+        "id": "26",
+        "name": "Precipitation (diff.)",
+        "subclass": "RAIN",
+        "timestamp": "20250702T10:00:00",
+        "value": 0.0
+    },
+    {
+        "id": "6",
+        "name": "Precipitation (RGE)",
+        "subclass": "RAINEVENT",
+        "timestamp": "20250627T09:00:53",
+        "value": 0.4
+    },
+    {
+        "id": "28",
+        "name": "Radio Error Rate (Long-Term)",
+        "subclass": "RADIOERROR",
+        "timestamp": "20250702T10:01:09",
+        "value": 2.361357
+    },
+    {
+        "id": "24",
+        "name": "Radio Error Rate (Short-Term)",
+        "subclass": "RADIOERROR",
+        "timestamp": "20250702T10:01:09",
+        "value": 1.448655
+    },
+    {
+        "id": "9",
+        "name": "Rel. Humidity (act.)",
+        "subclass": "RH",
+        "timestamp": "20250702T10:00:00",
+        "value": 45.31334
+    },
+    {
+        "id": "13",
+        "name": "Spezific Enthallpie (act.)",
+        "subclass": "DEFAULT",
+        "timestamp": "20250702T10:00:00",
+        "value": 45.9
+    },
+    {
+        "id": "16",
+        "name": "Temperature Internal",
+        "subclass": "INTTEMP",
+        "timestamp": "20250702T10:00:00",
+        "value": 25.5
+    },
+    {
+        "id": "4",
+        "name": "Wet Bulb Temperature (act.)",
+        "subclass": "DEFAULT",
+        "timestamp": "20250702T10:00:00",
+        "value": 16.4
+    },
+    {
+        "id": "14",
+        "name": "Wind Direction (act.)",
+        "subclass": "WINDDIR",
+        "timestamp": "20250702T10:00:00",
+        "value": 348.4
+    },
+    {
+        "id": "35",
+        "name": "Wind Speed (act.)",
+        "subclass": "WINDSPEED",
+        "timestamp": "20250702T10:00:00",
+        "value": 0.9933333
+    }
+]

@@ -1,0 +1,28 @@
+
+
+######################################################
+### Access the addUPI via addVantage-VM from intern
+######################################################
+
+### Login
+GET {{$dotenv ADDUPI_BASE_URL}}?function=login&user={{$dotenv ADDUPI_USER}}&passwd={{$dotenv ADDUPI_PASSWORD}}&timeout=600
+
+# Remarks: fetch session_id from the returned XML
+
+### Logout
+GET {{$dotenv ADDUPI_BASE_URL}}?function=logout&session-id={{$dotenv ADDUPI_SESSION_ID}}
+
+
+
+
+### Get config
+GET {{$dotenv ADDUPI_BASE_URL}}?function=getconfig&session-id={{$dotenv ADDUPI_SESSION_ID}}&depth=3
+
+
+### Get current value
+GET {{$dotenv ADDUPI_BASE_URL}}?function=getdata&session-id={{$dotenv ADDUPI_SESSION_ID}}&id=7
+
+
+### Get historical value
+GET {{$dotenv ADDUPI_BASE_URL}}?function=getdata&session-id={{$dotenv ADDUPI_SESSION_ID}}&id=7&date=20250730T03:55:00&slots=1
+

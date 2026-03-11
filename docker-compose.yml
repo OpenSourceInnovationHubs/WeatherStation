@@ -1,0 +1,218 @@
+name: weather-station
+services:
+  # Grafana is used to visualize data
+  grafana:
+    container_name: grafana
+    depends_on:
+      timescale:
+        condition: service_healthy
+        required: true
+    environment:
+      - GF_PLUGINS_PREINSTALL=orchestracities-map-panel,grafana-clock-panel,grafana-worldmap-panel
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer      
+      - POSTGRES_DB_NAME=${POSTGRES_DB_NAME}
+      - POSTGRES_DB_USER=${POSTGRES_DB_USER}
+      - POSTGRES_DB_PASS=${POSTGRES_DB_PASS}
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail -s http://grafana:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    image: grafana/grafana-oss:latest
+    networks:
+      - fiware-net
+    ports:
+      - "8081:3000"
+    restart: unless-stopped
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml
+      - ./grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+
+
+  # Postgres for Scorpio Context Broker
+  postgres:
+    container_name: postgres  
+    image: postgis/postgis
+    ports:
+      - "5432"
+    networks:
+      - fiware-net
+    environment:
+      POSTGRES_USER: ngb
+      POSTGRES_PASSWORD: ngb
+      POSTGRES_DB: ngb
+    restart: unless-stopped
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ngb -d ngb -h localhost -p 5432"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  
+  # Scorpio Context Broker (NGSI-LD)
+  scorpio:
+    container_name: scorpio
+    image: scorpiobroker/all-in-one-runner:java-latest
+    environment:
+      DBHOST: postgres
+      DBPORT: 5432
+      DBNAME: ngb
+      DBUSER: ngb
+      DBPASS: ngb
+      SPRING_PROFILES_ACTIVE: docker
+      LOGGING_LEVEL_ROOT: INFO
+    networks:
+      - fiware-net
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: curl -s http://scorpio:9090/q/health || exit 1
+      interval: 5s
+
+  # QuantumLeap – NGSI → Time‑series connector
+  quantumleap:
+    container_name: quantumleap
+    depends_on:
+      timescale:
+        condition: service_healthy
+      scorpio:
+        condition: service_started
+    env_file: .env
+    environment:
+      - QL_DEFAULT_DB=timescale
+      - QL_BROKER_TYPE=scorpio
+      - QL_BROKER_URL=http://scorpio:9090/ngsi-ld/v1
+      - POSTGRES_HOST=timescale
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB_NAME=${POSTGRES_DB_NAME}
+      - POSTGRES_DB_USER=${POSTGRES_DB_USER}
+      - POSTGRES_DB_PASS=${POSTGRES_DB_PASS}
+      - LOGLEVEL=INFO
+    healthcheck:
+      test: curl --fail -s http://quantumleap:8668/version || exit 1
+      interval: 5s
+    image: orchestracities/quantumleap:latest
+    networks:
+      - fiware-net
+    ports:
+      - "8668:8668"
+    restart: on-failure
+
+  # Time‑series database (TimescaleDB + Postgres 15)
+  timescale:
+    container_name: timescale
+    #build:
+    #  context: ./timescale
+    #image: weatherstation-timescale:latest
+    image: timescale/timescaledb-ha:pg15-all
+    env_file: .env
+    environment:
+      - POSTGRES_USER=${POSTGRES_DB_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_DB_PASS}
+      - POSTGRES_DB=${POSTGRES_DB_NAME}
+      - TIMESCALEDB_TELEMETRY=off
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_DB_USER:-postgres} -d $${POSTGRES_DB_NAME:-postgres} -h localhost -p 5432"]
+      interval: 10s      # run every 10 s
+      timeout: 5s        # give it 5 s to respond
+      retries: 6         # fail container after ~1 min
+      start_period: 20s  # wait 20 s before the first probe
+    networks:
+      - fiware-net
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    volumes:
+      - ts-data:/var/lib/postgresql/data
+      - ./timescale/initdb:/docker-entrypoint-initdb.d/
+
+  # Flask REST API for the Weather‑Station
+  weatherstation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["flask", "run", "--host", "0.0.0.0", "--port", "8080"]
+#    command: ["entrypoint.sh"] # for gunicorn
+    container_name: weatherstation
+    depends_on:
+      scorpio:
+        condition: service_healthy
+      timescale:
+        condition: service_healthy
+      #- quantumleap
+    env_file:
+      - .env
+    environment:
+      - GUNICORN_PORT=8080
+      - BROKER_URL=http://scorpio:9090
+      - QL_URL=http://quantumleap:8668
+      - DB_USER=${POSTGRES_DB_USER}
+      - DB_PASS=${POSTGRES_DB_PASS}
+      - POSTGRES_HOST=timescale
+      - POSTGRES_PORT=5432
+      - WEATHER_API_KEY=${WEATHER_API_KEY}
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail -s http://weatherstation:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - fiware-net
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    volumes:
+      - ./entrypoint.sh:/usr/local/bin/entrypoint.sh:ro
+
+  # Dedicated background worker that runs the scheduler loop
+  weatherstation-scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "app.scheduler_worker"]
+    container_name: weatherstation-scheduler
+    depends_on:
+      scorpio:
+        condition: service_healthy
+      quantumleap:
+        condition: service_healthy
+      timescale:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      - BROKER_URL=http://scorpio:9090
+      - QL_URL=http://quantumleap:8668
+      - POSTGRES_DB_USER=${POSTGRES_DB_USER}
+      - POSTGRES_DB_PASS=${POSTGRES_DB_PASS}
+      - POSTGRES_DB_NAME=${POSTGRES_DB_NAME}
+      - POSTGRES_HOST=timescale
+      - POSTGRES_PORT=5432
+    networks:
+      - fiware-net
+    restart: unless-stopped
+
+networks:
+  fiware-net:
+    driver: bridge
+    # Using a custom subnet to avoid conflicts with existing networks on the host machine
+    ipam:
+      config:
+        - subnet: 192.168.250.0/24
+volumes:
+  grafana-data:
+  mongo-data:
+  ts-data:
+  pg-data:

@@ -1,0 +1,181 @@
+[
+  {
+    "id": "urn:ngsi-ld:WeatherObserved:WeatherStation",
+    "type": "WeatherObserved",
+    "@context": [
+      "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld",
+      "https://smartdatamodels.org/context.jsonld"
+    ],
+    "airDensity": {
+      "type": "Property",
+      "value": 1.168,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "temperature": {
+      "type": "Property",
+      "value": 23.98667,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "atmosphericPressure": {
+      "type": "Property",
+      "value": 1002.0,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "dewPoint": {
+      "type": "Property",
+      "value": 11.5,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "solarRadiation": {
+      "type": "Property",
+      "value": 50.92666,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "humidity": {
+      "type": "Property",
+      "value": 9.9,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "mixingFraction": {
+      "type": "Property",
+      "value": 8.5,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "precipitation": {
+      "type": "Property",
+      "value": 0.0,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "precipitationDiff": {
+      "type": "Property",
+      "value": 0.0,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "precipitationProbability": {
+      "type": "Property",
+      "value": 0.4,
+      "observedAt": "2025-06-27T09:00:53+00:00"
+    },
+    "relativeHumidity": {
+      "type": "Property",
+      "value": 45.31334,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "specificEnthalpy": {
+      "type": "Property",
+      "value": 45.9,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "soilTemperature": {
+      "type": "Property",
+      "value": 16.4,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "windDirection": {
+      "type": "Property",
+      "value": 348.4,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "windSpeed": {
+      "type": "Property",
+      "value": 0.9933333,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    }
+  },
+  {
+    "id": "urn:ngsi-ld:BatteryStatus:WeatherStation",
+    "type": "BatteryStatus",
+    "@context": [
+      "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld",
+      "https://smartdatamodels.org/context.jsonld"
+    ],
+    "dcPowerOutput": {
+      "type": "Property",
+      "value": 6.8,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    }
+  },
+  {
+    "id": "urn:ngsi-ld:DeviceMeasurement:WeatherStation",
+    "type": "DeviceMeasurement",
+    "@context": [
+      "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld",
+      "https://smartdatamodels.org/context.jsonld"
+    ],
+    "chargingCurrent": {
+      "type": "Property",
+      "value": 0.0,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "compassHeading": {
+      "type": "Property",
+      "value": 0.0,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    },
+    "dataDelay": {
+      "type": "Property",
+      "value": 13555.0,
+      "observedAt": "2025-07-02T13:45:55+00:00"
+    },
+    "gsmCellCountry": {
+      "type": "Property",
+      "value": 232.0,
+      "observedAt": "2025-07-02T10:01:09+00:00"
+    },
+    "gsmCellLocation": {
+      "type": "Property",
+      "value": 50072.0,
+      "observedAt": "2025-07-02T10:01:09+00:00"
+    },
+    "gsmCellNetwork": {
+      "type": "Property",
+      "value": 1.0,
+      "observedAt": "2025-07-02T10:01:09+00:00"
+    },
+    "gsmCellTowerId": {
+      "type": "Property",
+      "value": 79054.0,
+      "observedAt": "2025-07-02T10:01:09+00:00"
+    },
+    "rssi": {
+      "type": "Property",
+      "value": 226.0,
+      "observedAt": "2025-07-02T10:01:09+00:00"
+    },
+    "modemTimeOff": {
+      "type": "Property",
+      "value": 122685.0,
+      "observedAt": "2025-07-02T10:01:09+00:00"
+    },
+    "modemTimeOn": {
+      "type": "Property",
+      "value": 104807.0,
+      "observedAt": "2025-07-02T10:01:09+00:00"
+    },
+    "pollTime": {
+      "type": "Property",
+      "value": 51.0,
+      "observedAt": "2025-07-02T10:00:55+00:00"
+    },
+    "pollTraffic": {
+      "type": "Property",
+      "value": 22.51367,
+      "observedAt": "2025-07-02T10:00:55+00:00"
+    },
+    "radioErrorRateLongTerm": {
+      "type": "Property",
+      "value": 2.361357,
+      "observedAt": "2025-07-02T10:01:09+00:00"
+    },
+    "radioErrorRateShortTerm": {
+      "type": "Property",
+      "value": 1.448655,
+      "observedAt": "2025-07-02T10:01:09+00:00"
+    },
+    "internalTemperature": {
+      "type": "Property",
+      "value": 25.5,
+      "observedAt": "2025-07-02T10:00:00+00:00"
+    }
+  }
+]

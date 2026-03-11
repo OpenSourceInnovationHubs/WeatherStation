@@ -1,0 +1,27 @@
+# /etc/grafana/provisioning/datasources/datasources.yml
+apiVersion: 1
+
+datasources:
+  - name: grafana-timescaledb-datasource
+    type: postgres
+    access: proxy
+    url: timescale:5432
+    database: ${POSTGRES_DB_NAME}
+    user:     ${POSTGRES_DB_USER}
+
+    # ► Sensitive fields go here ◄
+    secureJsonData:
+      password: ${POSTGRES_DB_PASS}
+
+    isDefault: true
+    sslmode: disable
+    tlsAuth: false
+    tlsAuthWithCACert: false
+    editable: true
+
+    jsonData:
+      sslmode: disable              # or require/verify-ca/verify-full
+      tlsAuth: false
+      tlsAuthWithCACert: false
+      postgresVersion: 1500         # set to your PG major*100 (e.g. 1500)
+      timescaledb: true

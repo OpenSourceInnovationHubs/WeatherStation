@@ -1,0 +1,18 @@
+### WeatherStation Status
+GET http://127.0.0.1:5000/status
+
+
+### Recreate-Session
+POST http://127.0.0.1:5000/status/renew-session
+
+
+### Get available Sensors (config)
+GET http://127.0.0.1:5000/api/sensors
+
+
+### Retrieve current values: 
+GET http://127.0.0.1:5000/api/values
+
+
+### Retrieve historical values:
+GET http://127.0.0.1:5000/api/values?timestamp=20250629T00:00:00
